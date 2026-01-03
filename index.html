@@ -1,0 +1,363 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gênese 3.0</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=VT323&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --font-family-main: 'Inter', sans-serif;
+        --font-family-mono: 'VT323', monospace;
+
+        /* Default Theme: Abyss */
+        --color-text-primary: #e5e7eb;
+        --color-text-secondary: #9ca3af;
+        --color-text-tertiary: #6b7280;
+        --color-text-accent: #22d3ee;
+        --color-text-accent-rgb: 34, 211, 238;
+        
+        --color-background-primary: #030712;
+        --color-background-secondary: #1f2937;
+        --color-background-secondary-rgb: 31, 41, 55;
+        --color-background-tertiary: #374151;
+        
+        --color-accent-primary: #0891b2;
+        --color-accent-primary-rgb: 8, 145, 178;
+        --color-accent-primary-hover: #06b6d4;
+        --color-accent-secondary: #0e7490;
+
+        --color-border-primary: #4b5563;
+        --color-border-secondary: #374151;
+
+        --color-success: #16a34a;
+        --color-danger: #dc2626;
+        --color-warning: #facc15;
+      }
+
+      [data-theme="abyss"] {
+        --font-family-main: 'Inter', sans-serif;
+        --color-text-primary: #e5e7eb;
+        --color-text-secondary: #9ca3af;
+        --color-text-tertiary: #6b7280;
+        --color-text-accent: #22d3ee;
+        --color-text-accent-rgb: 34, 211, 238;
+        --color-background-primary: #030712;
+        --color-background-secondary: #1f2937;
+        --color-background-secondary-rgb: 31, 41, 55;
+        --color-background-tertiary: #374151;
+        --color-accent-primary: #0891b2;
+        --color-accent-primary-rgb: 8, 145, 178;
+        --color-accent-primary-hover: #06b6d4;
+        --color-accent-secondary: #0e7490;
+        --color-border-primary: #4b5563;
+        --color-border-secondary: #374151;
+      }
+
+      [data-theme="matrix"] {
+        --font-family-main: 'VT323', monospace;
+        --color-text-primary: #00FF41;
+        --color-text-secondary: #00c732;
+        --color-text-tertiary: #008f23;
+        --color-text-accent: #adff2f;
+        --color-text-accent-rgb: 173, 255, 47;
+        --color-background-primary: #000000;
+        --color-background-secondary: #0D0208;
+        --color-background-secondary-rgb: 13, 2, 8;
+        --color-background-tertiary: #1a1a1a;
+        --color-accent-primary: #008F11;
+        --color-accent-primary-rgb: 0, 143, 17;
+        --color-accent-primary-hover: #00FF41;
+        --color-accent-secondary: #005a0b;
+        --color-border-primary: #00FF41;
+        --color-border-secondary: #008f23;
+      }
+
+      [data-theme="cyberpunk"] {
+        --font-family-main: 'Inter', sans-serif;
+        --color-text-primary: #e0e0e0;
+        --color-text-secondary: #adadad;
+        --color-text-tertiary: #7a7a7a;
+        --color-text-accent: #f000ff;
+        --color-text-accent-rgb: 240, 0, 255;
+        --color-background-primary: #0d0c1d;
+        --color-background-secondary: #1c1a33;
+        --color-background-secondary-rgb: 28, 26, 51;
+        --color-background-tertiary: #2e2a52;
+        --color-accent-primary: #f000ff;
+        --color-accent-primary-rgb: 240, 0, 255;
+        --color-accent-primary-hover: #c300ff;
+        --color-accent-secondary: #00f0ff;
+        --color-border-primary: #f000ff;
+        --color-border-secondary: #2e2a52;
+      }
+
+      [data-theme="solaris"] {
+          --font-family-main: 'Inter', sans-serif;
+          --color-text-primary: #212529;
+          --color-text-secondary: #495057;
+          --color-text-tertiary: #adb5bd;
+          --color-text-accent: #fd7e14;
+          --color-text-accent-rgb: 253, 126, 20;
+          --color-background-primary: #f8f9fa;
+          --color-background-secondary: #e9ecef;
+          --color-background-secondary-rgb: 233, 236, 239;
+          --color-background-tertiary: #dee2e6;
+          --color-accent-primary: #fd7e14;
+          --color-accent-primary-rgb: 253, 126, 20;
+          --color-accent-primary-hover: #e8590c;
+          --color-accent-secondary: #ffc107;
+          --color-border-primary: #ced4da;
+          --color-border-secondary: #dee2e6;
+      }
+
+      body {
+        font-family: var(--font-family-main);
+        background-color: var(--color-background-primary);
+        color: var(--color-text-primary);
+        transition: background-color 0.3s ease, color 0.3s ease;
+      }
+      
+      .bg-gray-900, .bg-gray-900\/50, .bg-gray-900\/80 { background-color: var(--color-background-primary); }
+      .bg-gray-800, .bg-gray-800\/50, .bg-gray-800\/30, .bg-gray-800\/80 { background-color: var(--color-background-secondary); }
+      .bg-gray-700 { background-color: var(--color-background-tertiary); }
+      .text-white { color: var(--color-text-primary); }
+      .text-gray-200, .text-gray-300 { color: var(--color-text-secondary); }
+      .text-gray-400, .text-gray-500, .text-gray-600 { color: var(--color-text-tertiary); }
+      .text-cyan-400 { color: var(--color-text-accent); }
+      .bg-cyan-600 { background-color: var(--color-accent-primary); }
+      .hover\:bg-cyan-500:hover { background-color: var(--color-accent-primary-hover); }
+      .border-gray-700, .border-gray-700\/50 { border-color: var(--color-border-secondary); }
+      .border-gray-600 { border-color: var(--color-border-primary); }
+      .ring-white\/10 { --tw-ring-color: var(--color-border-primary); }
+      .focus\:ring-cyan-500:focus { --tw-ring-color: var(--color-accent-primary); }
+      .border-cyan-400, .border-cyan-500 { border-color: var(--color-text-accent); }
+      .bg-cyan-500\/20 { background-color: rgba(var(--color-accent-primary-rgb), 0.2); }
+      .ring-cyan-500\/50 { --tw-ring-color: rgba(var(--color-accent-primary-rgb), 0.5); }
+      .disabled\:bg-cyan-800:disabled { background-color: var(--color-accent-secondary); }
+      .modal-backdrop { background-color: rgba(var(--color-background-secondary-rgb), 0.8); }
+
+      #matrix-rain {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.5s ease;
+      }
+
+      body[data-theme="matrix"] #matrix-rain {
+        opacity: 1;
+      }
+      
+      @keyframes aurora {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+      }
+
+      @keyframes modal-fade-in {
+        from { opacity: 0; transform: scale(0.97); }
+        to { opacity: 1; transform: scale(1); }
+      }
+
+      .modal-backdrop::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(ellipse at top left, rgba(var(--color-accent-primary-rgb), 0.1), transparent 60%),
+                          radial-gradient(ellipse at bottom right, rgba(var(--color-accent-secondary-rgb), 0.1), transparent 60%);
+        background-size: 300% 300%;
+        animation: aurora 15s ease infinite;
+        z-index: -1;
+      }
+      
+      .modal-content-container {
+        animation: modal-fade-in 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+
+      /* Custom Prose styles for Modals */
+      .prose-custom h3, .prose-custom h4 {
+        color: var(--color-text-secondary);
+      }
+      .prose-custom code {
+        color: var(--color-text-accent);
+        background-color: rgba(var(--color-background-tertiary-rgb), 0.5);
+        padding: 0.1em 0.3em;
+        border-radius: 0.25rem;
+      }
+      
+      /* Atom Collision Loading Animation */
+      @keyframes atom-collide-left {
+        0% { transform: translateX(-120%) scale(0.9); opacity: 0; }
+        60% { transform: translateX(0) scale(1); opacity: 1; }
+        100% { transform: translateX(0) scale(0.5); opacity: 0; }
+      }
+      .animate-atom-collide-left { animation: atom-collide-left 1.2s cubic-bezier(0.6, -0.28, 0.735, 0.045) forwards; }
+
+      @keyframes atom-collide-right {
+        0% { transform: translateX(120%) scale(0.9); opacity: 0; }
+        60% { transform: translateX(0) scale(1); opacity: 1; }
+        100% { transform: translateX(0) scale(0.5); opacity: 0; }
+      }
+      .animate-atom-collide-right { animation: atom-collide-right 1.2s cubic-bezier(0.6, -0.28, 0.735, 0.045) forwards; }
+
+      @keyframes merged-atom-pulse {
+        0% { transform: scale(0.8); opacity: 0; }
+        20% { transform: scale(1.1); opacity: 1; }
+        40% { transform: scale(1); opacity: 1; }
+        100% { transform: scale(1); opacity: 1; }
+      }
+      .animate-merged-atom-pulse { animation: merged-atom-pulse 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards; }
+      
+      @keyframes collision-burst {
+        from { transform: scale(0); opacity: 1; box-shadow: 0 0 0px 0px var(--color-text-accent); }
+        to { transform: scale(3); opacity: 0; box-shadow: 0 0 50px 80px transparent; }
+      }
+      .animate-collision-burst { animation: collision-burst 0.5s ease-out forwards; }
+      
+      @keyframes fade-in {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .animate-fade-in { animation: fade-in 0.5s ease-out forwards; }
+
+      /* Welcome Screen Styles */
+      .welcome-screen {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        background-color: #000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        animation: fadeOutScreen 1s ease-out 4.5s forwards;
+      }
+
+      @keyframes fadeOutScreen {
+        to {
+          opacity: 0;
+          visibility: hidden;
+        }
+      }
+
+      .welcome-screen .cosmic-bg {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle, #083344 0%, #030712 70%, #000 100%);
+        transform: scale(0);
+        animation: bigBang 5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+      }
+
+      @keyframes bigBang {
+        0% { transform: scale(0); opacity: 0; }
+        20% { opacity: 1; }
+        100% { transform: scale(3); opacity: 0.5; }
+      }
+
+      .welcome-screen .grid-bg {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(var(--color-text-accent-rgb), 0.2) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(var(--color-text-accent-rgb), 0.2) 1px, transparent 1px);
+        background-size: 50px 50px;
+        mask-image: radial-gradient(circle, white 10%, transparent 80%);
+        opacity: 0;
+        animation: gridAppear 3s ease-out 1.5s forwards;
+      }
+
+      @keyframes gridAppear {
+        from { opacity: 0; transform: scale(0.5); }
+        to { opacity: 1; transform: scale(1); }
+      }
+
+      .welcome-screen .content {
+        position: relative;
+        z-index: 10;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        animation: fadeInContent 1.5s ease-out 2.5s forwards;
+      }
+
+      @keyframes fadeInContent {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      .welcome-screen .logo {
+        width: 150px;
+        height: 150px;
+        color: #67e8f9;
+      }
+
+      .welcome-screen .title {
+        font-family: 'Inter', sans-serif;
+        font-size: 3rem;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        color: white;
+        text-shadow: 0 0 10px #67e8f9, 0 0 20px #06b6d4;
+        margin-top: 1rem;
+        animation: textFlicker 3s infinite alternate;
+        animation-delay: 3s;
+      }
+
+      .welcome-screen .subtitle {
+        font-family: 'Inter', sans-serif;
+        font-size: 1rem;
+        font-weight: 400;
+        letter-spacing: 0.3em;
+        color: #9ca3af;
+        text-transform: uppercase;
+      }
+
+      @keyframes textFlicker {
+        0%, 18%, 22%, 25%, 53%, 57%, 100% {
+            text-shadow: 0 0 10px #67e8f9, 0 0 20px #06b6d4, 0 0 40px #0891b2;
+        }
+        20%, 24%, 55% {
+            text-shadow: none;
+        }
+      }
+
+      /* App container fade-in */
+      .app-container {
+        opacity: 0;
+        transition: opacity 0.5s ease-in-out;
+      }
+
+      .app-container.app-visible {
+        opacity: 1;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "@google/genai": "https://esm.sh/@google/genai@^1.34.0",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "jszip": "https://esm.sh/jszip@3.10.1"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+    <canvas id="matrix-rain"></canvas>
+    <script type="module" src="/index.js" defer></script>
+  </body>
+</html>
